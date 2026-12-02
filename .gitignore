@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...except the example, which documents what the real one needs and holds
+# no values.
+!.env.example
 
 # vercel
 .vercel
