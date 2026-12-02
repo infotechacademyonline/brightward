@@ -1,0 +1,9 @@
+# Native build scripts, reviewed explicitly.
+# @parcel/watcher and @swc/core are build-time only (file watching and the
+# transform pipeline) and both ship prebuilt binaries for Windows.
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

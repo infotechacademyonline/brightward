@@ -1,0 +1,694 @@
+{
+  "a11y": {
+    "skipToMain": "Skip to main content",
+    "homeLink": "Brightward Digital Foundation, home",
+    "mainNav": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Switch between light and dark mode",
+    "legalNav": "Legal",
+    "storiesRail": "Learner stories",
+    "prevStory": "Previous story",
+    "nextStory": "Next story",
+    "loading": "Loading…"
+  },
+  "actions": {
+    "seePrograms": "See our programs",
+    "seeAllPrograms": "See all programs",
+    "sendApplication": "Send my application",
+    "hire": "Hire our learners",
+    "partner": "Partner with us",
+    "donate": "Donate",
+    "becomeMentor": "Become a mentor",
+    "sendMessage": "Send message",
+    "readMore": "Read more",
+    "backToPrograms": "Back to all programs",
+    "supportOurWork": "Support our work",
+    "otherWaysToHelp": "Other ways to help",
+    "getHelp": "Get help",
+    "supportMission": "Support the mission"
+  },
+  "nav": {
+    "programs": "Programs",
+    "employers": "Employers",
+    "partners": "Partners",
+    "about": "About",
+    "donate": "Donate",
+    "allPrograms": "All programs",
+    "programsBlurb": "Nine ways we help you get there.",
+    "aboutLinks": {
+      "about": "Who we are",
+      "impact": "Our impact",
+      "stories": "Stories and news",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "getHelp": "Get help"
+  },
+  "programs": {
+    "skills-training": {
+      "title": "Training assistance",
+      "oneLine": "Help finding practical training that leads to real work, and getting to the start of it.",
+      "seo": "Practical training in cybersecurity, IT, AI, data, cloud, networking and software development, built around real job skills.",
+      "what": "Practical, hands-on training is delivered by qualified education and training providers. Our job is helping you choose the right one, and clearing what stands between you and starting.",
+      "who": "Beginners who are new to technology, and people with some experience who want to move into a new area.",
+      "get": [
+        {
+          "text": "Help choosing a field: cybersecurity, IT support, AI, data analytics, cloud, networking, software development or basic digital skills"
+        },
+        {
+          "text": "A referral to a qualified training provider that fits your goals"
+        },
+        {
+          "text": "Support with the costs and practicalities of getting started"
+        },
+        {
+          "text": "Someone in touch with you while you study, online or",
+          "placeholder": "[[CONFIRM: in-person options in some areas]]"
+        }
+      ],
+      "cta": "getStarted"
+    },
+    "scholarships": {
+      "title": "Scholarships and training help",
+      "oneLine": "Money toward tuition and fees, so cost doesn't decide your future.",
+      "seo": "Scholarships, tuition help and certification assistance for eligible learners pursuing tech training and credentials.",
+      "what": "Financial help for people who cannot afford technology training on their own. It can cover part or all of a course with a qualified provider, and sometimes exam fees too.",
+      "who": "Learners who meet the rules for each scholarship. Most are for people on low or moderate incomes, or who face other barriers.",
+      "get": [
+        {
+          "text": "Help with tuition at approved education and training providers"
+        },
+        {
+          "text": "Help with certification exam fees"
+        },
+        {
+          "text": "Clear information on what is covered before you commit"
+        }
+      ],
+      "note": "Funding is limited and rules differ by scholarship.",
+      "notePlaceholder": "[[ADD: current scholarship names, amounts and deadlines when available]]",
+      "cta": "checkQualify"
+    },
+    "certifications": {
+      "title": "Certification assistance",
+      "oneLine": "Prep, practice and exam help for industry certifications.",
+      "seo": "Get ready for industry-recognized tech certifications with study support, practice exams and help with exam costs.",
+      "what": "Support to earn the industry certifications employers look for on a resume. The exams are set and marked by the certifying bodies. We help you prepare for them and pay for them.",
+      "who": "Anyone in or after one of our training programs, and others who are ready to sit an exam but need help to get there.",
+      "get": [
+        {
+          "text": "Study plans and practice exams"
+        },
+        {
+          "text": "Review sessions before your exam"
+        },
+        {
+          "text": "Help paying for the exam, if you qualify"
+        },
+        {
+          "text": "Guidance on which certification fits the job you want"
+        }
+      ],
+      "extraLabel": "Examples of certifications:",
+      "extraPlaceholder": "[[CONFIRM the list you support, for example CompTIA A+, Security+, Network+, AWS Cloud Practitioner, Microsoft Azure Fundamentals, Google Data Analytics]]",
+      "cta": "getStarted"
+    },
+    "apprenticeships": {
+      "title": "Apprenticeship pathways",
+      "oneLine": "Pre-apprenticeships and apprenticeships that pay you while you learn.",
+      "seo": "Pre-apprenticeship and registered apprenticeship pathways that connect tech training with paid work and long-term careers.",
+      "what": "A pre-apprenticeship gets you ready. An apprenticeship is a real job where you earn a wage, learn on the job and take classes at the same time. We connect you with the employers and sponsors who run them.",
+      "who": "People who want to learn and earn at once, and who are ready for a structured program.",
+      "get": [
+        {
+          "text": "A pre-apprenticeship to build basic skills and confidence"
+        },
+        {
+          "text": "A path into a registered apprenticeship with an employer"
+        },
+        {
+          "text": "A mentor at work"
+        },
+        {
+          "text": "A recognized credential when you finish"
+        }
+      ],
+      "cta": "getStarted"
+    },
+    "career-readiness": {
+      "title": "Career readiness",
+      "oneLine": "Resume help, interview practice and coaching to land the job.",
+      "seo": "Career coaching, resume writing, interview practice and job search help for people entering or growing in tech careers.",
+      "what": "One-on-one and group support from our team to help you present your skills and get hired.",
+      "who": "Anyone in our programs, and job seekers who have the skills but need help getting noticed.",
+      "get": [
+        {
+          "text": "A resume that fits tech roles"
+        },
+        {
+          "text": "A LinkedIn profile that works for you"
+        },
+        {
+          "text": "Mock interviews with feedback"
+        },
+        {
+          "text": "Help with job searches and applications"
+        },
+        {
+          "text": "Workplace skills like communication and teamwork"
+        }
+      ],
+      "cta": "getStarted"
+    },
+    "work-based-learning": {
+      "title": "Work-based learning",
+      "oneLine": "Internships, projects and mentors so you can show real experience.",
+      "seo": "Internships, mentorships and project-based learning that give tech learners real work experience employers value.",
+      "what": "\"No experience, no job. No job, no experience.\" We help break that loop by connecting you with employers and organizations offering real work.",
+      "who": "Learners who have finished or are close to finishing training.",
+      "get": [
+        {
+          "text": "Internships with partner employers"
+        },
+        {
+          "text": "Real projects for real organizations"
+        },
+        {
+          "text": "A mentor who works in tech"
+        },
+        {
+          "text": "Experience you can list on your resume"
+        }
+      ],
+      "cta": "getStarted"
+    },
+    "job-connections": {
+      "title": "Employer connections",
+      "oneLine": "Introductions to employers who are hiring early-career technology talent.",
+      "seo": "We connect trained, certified learners with employers looking for entry-level and early-career tech talent.",
+      "what": "We build relationships with employers so the people we work with can get in front of those who hire.",
+      "who": "Learners who are job-ready, and employers who need skilled people.",
+      "get": [
+        {
+          "text": "Introductions to hiring managers"
+        },
+        {
+          "text": "Hiring events and job fairs",
+          "placeholder": "[[CONFIRM]]"
+        },
+        {
+          "text": "Early notice about open roles from our partners"
+        }
+      ],
+      "cta": "getStartedAndEmployers"
+    },
+    "digital-access": {
+      "title": "Digital access",
+      "oneLine": "Laptops, internet and software for learners who don't have them.",
+      "seo": "Help with laptops, internet access, software and learning tools so lack of equipment doesn't stop anyone from learning tech.",
+      "what": "You cannot learn technology without the right tools. We help with the equipment and connection you need to take part.",
+      "who": "Learners in our programs who don't have reliable equipment or internet.",
+      "get": [
+        {
+          "text": "A laptop to borrow or keep",
+          "placeholder": "[[CONFIRM which]]"
+        },
+        {
+          "text": "Help getting affordable internet"
+        },
+        {
+          "text": "Access to the software your course needs"
+        },
+        {
+          "text": "Learning resources and materials"
+        }
+      ],
+      "cta": "getStarted"
+    },
+    "community-classes": {
+      "title": "Community technology education",
+      "oneLine": "Free workshops that help communities use and understand technology.",
+      "seo": "Free workshops, seminars and digital skills classes that help communities understand and take part in the digital economy.",
+      "what": "Short workshops and events for the public, run with community partners. Some are for complete beginners, like staying safe online. Others are an introduction to a technology career.",
+      "who": "Anyone in the community. Many are hosted with libraries, churches, schools and community centers.",
+      "get": [
+        {
+          "text": "Free or low-cost workshops"
+        },
+        {
+          "text": "Basic digital skills and online safety"
+        },
+        {
+          "text": "Intro sessions on tech careers"
+        },
+        {
+          "text": "A first step toward our full programs"
+        }
+      ],
+      "eventsPlaceholder": "[[ADD: events list or link]]",
+      "cta": "communityClasses"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Brightward Digital Foundation | Tech careers for everyone",
+      "description": "We help people in Texas and beyond get tech skills, earn certifications and find jobs, with help for the costs and barriers that get in the way."
+    },
+    "hero": {
+      "label": "Brightward Digital Foundation",
+      "headingLead": "Talent is everywhere.",
+      "headingEmphasis": "Opportunity should be too.",
+      "text": "We help people get past the barriers between them and a technology career: training costs, certification fees, equipment, career guidance and professional connections.",
+      "note": "Based in Texas. Open to learners online across the US.",
+      "notePlaceholder": "[[CONFIRM which states are open at launch]]",
+      "scrollCue": "Scroll"
+    },
+    "audience": {
+      "label": "Choose your path",
+      "heading": "Where do you fit?",
+      "cards": {
+        "learner": {
+          "title": "I need help",
+          "text": "Assistance with training costs, credentials, equipment and getting hired."
+        },
+        "donor": {
+          "title": "I want to support the mission",
+          "text": "Your gift removes the barrier that is stopping someone."
+        },
+        "employer": {
+          "title": "I am an employer",
+          "text": "Hire, mentor, host an apprentice, or help shape what people learn."
+        },
+        "partner": {
+          "title": "I represent an education or workforce organization",
+          "text": "Refer people, run programs together, or join our partner network."
+        }
+      },
+      "photoSlot": "Two learners working through a lab together at a computer"
+    },
+    "why": {
+      "label": "Why we exist",
+      "heading": "Ability isn't the problem. Access is.",
+      "paragraphs": [
+        "Lots of people have what it takes to work in tech. What holds them back is usually something else.",
+        "A course costs more than they can pay. The certification exam costs hundreds of dollars. There's no laptop at home, or the internet is slow. They don't know anyone in the field who can tell them where to start.",
+        "We work on those problems, one by one, so that skill and effort decide who gets ahead."
+      ],
+      "headingDim": "Ability isn't the problem.",
+      "headingLead": "Access",
+      "headingEmphasis": "is."
+    },
+    "path": {
+      "label": "How we help",
+      "heading": "The Brightward pathway",
+      "intro": "Five steps from interest to a career. Join at whichever one fits you.",
+      "stepLabel": "Step",
+      "steps": [
+        {
+          "icon": "Target",
+          "title": "Discover",
+          "text": "Understand technology careers, the routes into them and the skills they ask for."
+        },
+        {
+          "icon": "HandCoins",
+          "title": "Access",
+          "text": "Get past the financial, educational and technological barriers in the way."
+        },
+        {
+          "icon": "BadgeCheck",
+          "title": "Prepare",
+          "text": "Training, credentials, mentorship and work-based learning that fit you."
+        },
+        {
+          "icon": "Handshake",
+          "title": "Connect",
+          "text": "Introductions to employers, apprenticeships and workforce partners."
+        },
+        {
+          "icon": "TrendingUp",
+          "title": "Advance",
+          "text": "Move toward employment, better pay and long-term economic mobility."
+        }
+      ]
+    },
+    "fields": {
+      "heading": "Careers we help people move into",
+      "text": "Fields with steady demand, good pay and a real route in.",
+      "items": [
+        "Cybersecurity",
+        "IT support",
+        "Artificial intelligence",
+        "Data analytics",
+        "Cloud computing",
+        "Networking",
+        "Software development",
+        "Digital skills for beginners"
+      ]
+    },
+    "offer": {
+      "heading": "What we offer",
+      "text": "Some people need one thing, like help paying for an exam. Others need the full path. Here is everything we do.",
+      "label": "Programs"
+    },
+    "served": {
+      "heading": "Who we're here for",
+      "text": "Our programs are for anyone who wants a tech career and faces real barriers to getting one. That includes:",
+      "items": [
+        "People on low or moderate incomes",
+        "People who are out of work or not earning enough",
+        "Adults changing careers",
+        "Young adults getting ready for their first job",
+        "People who couldn't go the traditional college route",
+        "Veterans and military families",
+        "People from communities that are underrepresented in tech",
+        "People referred by workforce boards and community groups"
+      ],
+      "note": "Each program has its own eligibility rules. We'll tell you clearly what applies before you apply.",
+      "photoSlot": "A mentor and a learner talking at a desk",
+      "label": "Who we serve"
+    },
+    "impact": {
+      "label": "Impact",
+      "heading": "We measure what matters",
+      "text": "Good intentions aren't enough. We track what happens to the people we serve, and we share it.",
+      "fallback": "We're a new organization. Our first results will be published here after our first group of learners finishes.",
+      "fallbackNote": "[[REMOVE once real numbers exist]]",
+      "link": "See how we measure impact",
+      "stats": {
+        "enrolled": "learners enrolled",
+        "certifications": "certifications earned",
+        "hired": "people hired into tech roles",
+        "equipment": "laptops and internet plans provided"
+      },
+      "statsPlaceholder": "[[ADD: number]]"
+    },
+    "stories": {
+      "label": "Stories",
+      "heading": "Real people, real starts",
+      "placeholder": "[[ADD: 2 or 3 real learner stories, with written permission and a real photo. Each one: first name, the job or certification they got, and 2 to 3 sentences in their own words. Until real stories exist, hide this section.]]"
+    },
+    "employersBand": {
+      "heading": "Need entry-level tech talent?",
+      "text": "Our learners come to you trained, certified and ready to work. You can hire them, host an apprentice or intern, or help shape what we teach.",
+      "label": "For employers"
+    },
+    "donateBand": {
+      "heading": "Help someone take the first step",
+      "text": "For many of our learners, the gap between \"I can't\" and \"I'm in\" is one exam fee or one laptop. Your gift closes that gap."
+    }
+  },
+  "footer": {
+    "blurb": "We help people get the skills, credentials and connections they need for a career in technology.",
+    "forYou": {
+      "heading": "For you",
+      "startCareer": "Get help with a tech career",
+      "hire": "Hire our learners",
+      "partner": "Partner with us",
+      "mentor": "Volunteer as a mentor",
+      "donate": "Donate"
+    },
+    "learnMore": {
+      "heading": "Learn more",
+      "programs": "Programs",
+      "about": "Who we are",
+      "impact": "Our impact",
+      "stories": "Stories and news",
+      "faq": "FAQ"
+    },
+    "contact": {
+      "heading": "Get in touch",
+      "emailLabel": "Email",
+      "email": "[[ADD: hello@yourdomain.org]]",
+      "phoneLabel": "Phone",
+      "phone": "[[ADD: phone number]]",
+      "addressLabel": "Mailing address",
+      "address": "[[ADD: mailing address, Texas]]",
+      "socialLabel": "Follow us",
+      "social": "[[ADD: LinkedIn, Facebook, Instagram, YouTube links]]"
+    },
+    "newsletter": {
+      "heading": "Get our updates",
+      "text": "New programs, open applications and stories from our learners. About once a month.",
+      "label": "Email address",
+      "submit": "Sign me up",
+      "smallPrint": "You can unsubscribe at any time.",
+      "success": "You're on the list. Thanks for signing up.",
+      "already": "You're already signed up. Thanks.",
+      "error": "That didn't work. Please try again."
+    },
+    "legal": {
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
+      "accessibility": "Accessibility",
+      "nondiscrimination": "Nondiscrimination"
+    },
+    "copyright": "© {year} Brightward Digital Foundation. All rights reserved.",
+    "nonprofitApplied": "We've applied for 501(c)(3) status. We'll update this page once it's approved.",
+    "nonprofitApprovedPlaceholder": "[[ADD only after IRS approval: Brightward Digital Foundation is a 501(c)(3) nonprofit organization. EIN [[EIN]].]]",
+    "equalOpportunity": "Equal opportunity program. Auxiliary aids and services are available on request to people with disabilities. Relay Texas: 711."
+  },
+  "forms": {
+    "required": "Please fill this in.",
+    "email": "Please enter a valid email, like name@example.com.",
+    "phone": "Please enter a valid phone number.",
+    "zip": "Please enter a 5-digit ZIP code.",
+    "consent": "Please tick this box so we can contact you.",
+    "tooLong": "Please keep this under {max} characters.",
+    "sending": "Sending…",
+    "optional": "Optional"
+  },
+  "placeholder": {
+    "badge": "Placeholder",
+    "photoBadge": "Photo",
+    "hint": "Replace before launch."
+  },
+  "notFound": {
+    "heading": "We couldn't find that page",
+    "text": "It may have moved, or the link might be wrong.",
+    "home": "Go to the home page"
+  },
+  "interestForm": {
+    "heading": "Tell us about yourself",
+    "intro": "This is not a final application. It just helps us understand how we can help.",
+    "groups": {
+      "about": "About you",
+      "interests": "Your interests",
+      "needs": "What would help"
+    },
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "phoneHelp": "We'll call or text you about next steps.",
+      "zip": "ZIP code",
+      "zipHelp": "Some programs depend on where you live.",
+      "state": "State",
+      "statePrompt": "Choose a state",
+      "ageConfirm": "I am 18 or older",
+      "ageConfirmPlaceholder": "[[CONFIRM age rule]]",
+      "interest": "What area interests you most?",
+      "interestPrompt": "Choose an area",
+      "experience": "How much tech experience do you have?",
+      "situation": "Which of these describe you?",
+      "needs": "What would help you most?",
+      "referral": "How did you hear about us?",
+      "referralPrompt": "Choose an option",
+      "message": "Anything else you'd like us to know?",
+      "consent": "I agree that Brightward can contact me about programs."
+    },
+    "options": {
+      "interest": [
+        "Cybersecurity",
+        "IT support",
+        "Cloud computing",
+        "Data analytics",
+        "Artificial intelligence",
+        "Networking",
+        "Software development",
+        "Digital skills for beginners",
+        "I'm not sure yet"
+      ],
+      "experience": [
+        "None yet",
+        "Some on my own",
+        "I've taken a course",
+        "I've worked in tech"
+      ],
+      "situation": [
+        "Unemployed",
+        "Working but want a better job",
+        "Changing careers",
+        "Veteran or military family",
+        "Student or recent graduate",
+        "Referred by a workforce agency",
+        "None of these"
+      ],
+      "needs": [
+        "Help paying for training",
+        "Help paying for an exam",
+        "A laptop or internet",
+        "Finding an apprenticeship or internship",
+        "Finding a job",
+        "A mentor"
+      ],
+      "referral": [
+        "Search engine",
+        "Social media",
+        "Friend or family",
+        "Workforce center",
+        "Community group",
+        "School",
+        "Other"
+      ]
+    },
+    "submit": "Send my application",
+    "sending": "Sending…",
+    "success": "Thanks, {firstName}. We've got your details. Someone from our team will contact you within",
+    "successPlaceholder": "[[CONFIRM: 3 working days]]",
+    "successAfter": "Keep an eye on your email and phone.",
+    "error": "Something went wrong and your form wasn't sent. Please try again, or email us at",
+    "errorPlaceholder": "[[ADD: email]]",
+    "notWired": "This form is not connected yet. Nothing has been sent or stored."
+  },
+  "programsPage": {
+    "meta": {
+      "title": "Our programs",
+      "description": "Skills training, scholarships, certification help, apprenticeships, career coaching, work experience, job connections and digital access."
+    },
+    "label": "Programs",
+    "heading": "Our programs",
+    "text": "Everything we offer is built to move you one step closer to a good tech job. Use one program or several. We'll help you figure out the right mix.",
+    "notSure": "Not sure where to start?",
+    "otherPrograms": "Other programs",
+    "sections": {
+      "what": "What it is",
+      "who": "Who it's for",
+      "get": "What you get"
+    },
+    "ctas": {
+      "checkQualify": "Check if you qualify",
+      "seeEvents": "See upcoming events",
+      "hostWorkshop": "Host a workshop",
+      "forEmployers": "For employers: Hire our learners",
+      "getHelp": "Get help"
+    },
+    "neutrality": "Brightward is not a school. We work with qualified education and training providers, and help you reach the one that fits your goals."
+  },
+  "brand": {
+    "infotech": "Brightward Digital Foundation collaborates with education providers, employers, workforce organizations and community partners to expand access to technology careers. Infotech Academy Online is one of the Foundation's education and workforce development partners."
+  },
+  "getHelp": {
+    "meta": {
+      "title": "Get help",
+      "description": "Assistance with training costs, credentials, equipment and finding work, for people facing barriers to a technology career."
+    },
+    "hero": {
+      "label": "Get help",
+      "heading": "Let's find your way in",
+      "text": "You don't need a degree or years of experience. You need interest, time to learn, and support with what is standing in your way.",
+      "cta": "Ask for help"
+    },
+    "fit": {
+      "heading": "This is a good fit if you…",
+      "items": [
+        {
+          "text": "Want a job in tech, or a better one"
+        },
+        {
+          "text": "Are ready to commit time each week to learning"
+        },
+        {
+          "text": "Have something standing in your way, like cost, no laptop, or not knowing where to start"
+        },
+        {
+          "text": "Live in Texas, or in a state where our online programs are open",
+          "placeholder": "[[CONFIRM states]]"
+        },
+        {
+          "text": "Are 18 or older",
+          "placeholder": "[[CONFIRM age rule]]"
+        }
+      ],
+      "note": "Some programs have extra rules set by the people who fund them, such as income limits or where you live. We'll walk you through them before you apply. If you're not sure, fill in the form anyway and we'll tell you."
+    },
+    "next": {
+      "heading": "What happens after you reach out",
+      "steps": [
+        {
+          "title": "Tell us about you",
+          "text": "Fill in a short form. It takes about 5 minutes."
+        },
+        {
+          "title": "We call you",
+          "text": "Someone from our team will contact you within",
+          "placeholder": "[[CONFIRM: 3 working days]]",
+          "textAfter": "to talk about your goals and what you need."
+        },
+        {
+          "title": "We match you to a program",
+          "text": "We'll suggest the training and support that fits you, and explain any costs, help or rules."
+        },
+        {
+          "title": "You start",
+          "text": "You join a class or pathway, and we stay in touch until you're working."
+        }
+      ]
+    },
+    "help": {
+      "heading": "Help you can get",
+      "items": [
+        {
+          "icon": "GraduationCap",
+          "title": "Training",
+          "text": "Practical courses in cybersecurity, IT, cloud, data and more."
+        },
+        {
+          "icon": "HandCoins",
+          "title": "Money for costs",
+          "text": "Scholarships and help with tuition and exam fees, if you qualify."
+        },
+        {
+          "icon": "Laptop",
+          "title": "Equipment",
+          "text": "Help getting a laptop, internet or software if you don't have them."
+        },
+        {
+          "icon": "Briefcase",
+          "title": "Experience",
+          "text": "Apprenticeships, internships, projects and a mentor."
+        },
+        {
+          "icon": "Handshake",
+          "title": "Job support",
+          "text": "Resume help, interview practice and introductions to employers."
+        }
+      ]
+    },
+    "faq": {
+      "heading": "Questions people ask",
+      "link": "See all questions",
+      "items": [
+        {
+          "q": "Does it cost anything?",
+          "a": "Many of our programs are free or low-cost for people who qualify. Scholarships can cover some or all of the cost. We'll tell you exactly what you'd pay, if anything, before you sign up."
+        },
+        {
+          "q": "Do I need tech experience?",
+          "a": "No. Some programs are for complete beginners. Others need a bit of experience. We'll help you find the right starting point."
+        },
+        {
+          "q": "I don't have a laptop. Can I still join?",
+          "a": "Yes. Tell us on the form. We may be able to help with a laptop and internet."
+        },
+        {
+          "q": "Are classes online?",
+          "a": "Most are online, so you can join from home.",
+          "placeholder": "[[CONFIRM in-person options]]"
+        }
+      ]
+    },
+    "formRegion": "Interest form"
+  }
+}

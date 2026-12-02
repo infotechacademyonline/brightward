@@ -1,0 +1,244 @@
+/**
+ * Brightward design tokens.
+ *
+ * Source of truth: the approved design's `docs/design/site.css` (v2 palette).
+ * Where it refines the values in `docs/02_Claude_Design_Brief.md` section 4, the
+ * design wins and the brief's original is noted beside it.
+ *
+ * Two layers, on purpose:
+ *   1. Plain custom properties on `:root`, redefined for dark. These are the
+ *      switchable palette.
+ *   2. `@theme inline`, which maps Tailwind's token namespaces onto those
+ *      variables. `inline` matters: utilities then emit `var(--text)` rather
+ *      than a copied hex, so flipping `data-theme` reflows every colour utility
+ *      with no `dark:` variants anywhere in the components.
+ *
+ * Never write a hex code outside this file.
+ */
+
+/* ── Light (default) ─────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --bg: #fbfcfd; /* brief: #ffffff */
+  --bg-2: #f3f6f9; /* brief: surface #f7f8fa */
+  --card: #ffffff;
+  --soft: #e3eff8; /* brief: #e1f0f8 */
+
+  /* Text */
+  --text: #162b49; /* brief: ink */
+  --muted: #4a5a70; /* brief: #475569 */
+
+  /* Lines */
+  --line: #dce3eb; /* brief: border #d9e1ea */
+  --line-2: #c9d6e3;
+
+  /* Brand */
+  --primary: #3976c6;
+  --primary-hover: #2b5fa3;
+  --link: #2b5fa3; /* brief: primary-strong. Only safe blue for small text */
+  --accent: #f2bc54; /* never text on a light background: 1.7:1 */
+  --accent-hover: #e6a93a;
+
+  /* Navy sections */
+  --navy: #162b49;
+  --navy-2: #1e3659;
+  --on-navy: #ffffff;
+  --on-navy-muted: #c9daea;
+
+  /* Text that sits on gold or on white-over-navy. Navy in both themes, because
+     the surface under it is gold in both themes. */
+  --on-accent: #162b49;
+  /* Hairline on navy sections, where --line would disappear. */
+  --line-on-navy: rgba(255, 255, 255, 0.5);
+
+  /* Tints and placeholders */
+  --gold-tint: #fbf1dc;
+  --blue-tint: #edf3fa;
+  --ph-bg: #eef1f5;
+  --ph-line: #8a97a8;
+
+  /* Status */
+  --success: #1e7f4f;
+  --success-bg: #eaf5ef;
+  --error: #b42318;
+  --error-bg: #fdf0ef;
+
+  /* Effects */
+  --shadow-soft:
+    0 1px 2px rgba(22, 43, 73, 0.04), 0 12px 32px rgba(22, 43, 73, 0.07);
+  --shadow-raised:
+    0 2px 4px rgba(22, 43, 73, 0.04), 0 24px 64px rgba(22, 43, 73, 0.12);
+  --spot: rgba(57, 118, 198, 0.1);
+
+  /* Button lifts, tinted to the button's own colour. */
+  --shadow-primary: 0 8px 24px rgba(57, 118, 198, 0.28);
+  --shadow-accent: 0 8px 24px rgba(242, 188, 84, 0.3);
+
+  /* `--font-manrope` and `--font-inter` come from next/font in the root
+     layout, so the families are self-hosted and preloaded. */
+  --stack-head: var(--font-manrope), system-ui, sans-serif;
+  --stack-body: var(--font-inter), system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+/* ── Dark ────────────────────────────────────────────────────────────────── */
+/* Explicit choice via the header toggle. */
+:root[data-theme="dark"] {
+  --bg: #08111f;
+  --bg-2: #0c1728;
+  --card: #0f1c30;
+  --soft: #13243c;
+  --text: #e9eff7;
+  --muted: #a5b3c6;
+  --line: #1f3049;
+  --line-2: #2a3d5a;
+
+  --primary: #3976c6;
+  --primary-hover: #4c88d8;
+  --link: #8fbbf2;
+  --accent: #f2bc54;
+  --accent-hover: #f6cb74;
+
+  --navy: #0e1d33;
+  --navy-2: #15284a;
+  --on-navy: #ffffff;
+  --on-navy-muted: #b8c9dc;
+
+  --gold-tint: #241f12;
+  --blue-tint: #102038;
+  --ph-bg: #12213a;
+  --ph-line: #4a5d78;
+
+  --success: #5bd39a;
+  --success-bg: #0e2a1f;
+  --error: #ff8a80;
+  --error-bg: #2c1416;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 64px rgba(0, 0, 0, 0.5);
+  --spot: rgba(242, 188, 84, 0.08);
+
+  color-scheme: dark;
+}
+
+/* System preference, unless the visitor explicitly chose light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08111f;
+    --bg-2: #0c1728;
+    --card: #0f1c30;
+    --soft: #13243c;
+    --text: #e9eff7;
+    --muted: #a5b3c6;
+    --line: #1f3049;
+    --line-2: #2a3d5a;
+
+    --primary: #3976c6;
+    --primary-hover: #4c88d8;
+    --link: #8fbbf2;
+    --accent: #f2bc54;
+    --accent-hover: #f6cb74;
+
+    --navy: #0e1d33;
+    --navy-2: #15284a;
+    --on-navy: #ffffff;
+    --on-navy-muted: #b8c9dc;
+
+    --gold-tint: #241f12;
+    --blue-tint: #102038;
+    --ph-bg: #12213a;
+    --ph-line: #4a5d78;
+
+    --success: #5bd39a;
+    --success-bg: #0e2a1f;
+    --error: #ff8a80;
+    --error-bg: #2c1416;
+
+    --shadow-soft:
+      0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-raised:
+      0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 64px rgba(0, 0, 0, 0.5);
+    --spot: rgba(242, 188, 84, 0.08);
+
+    color-scheme: dark;
+  }
+}
+
+/* ── Tailwind token namespaces ───────────────────────────────────────────── */
+@theme inline {
+  /* Colours. Names follow the brief so components read `bg-soft`, `text-ink`. */
+  --color-page: var(--bg);
+  --color-surface: var(--bg-2);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-2);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-strong: var(--link);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-on-accent: var(--on-accent);
+  --color-line-on-navy: var(--line-on-navy);
+  --color-gold-tint: var(--gold-tint);
+  --color-blue-tint: var(--blue-tint);
+  --color-ph-bg: var(--ph-bg);
+  --color-ph-line: var(--ph-line);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+
+  /* Type */
+  --font-head: var(--stack-head);
+  --font-body: var(--stack-body);
+
+  /* Shape. Buttons are pills in every artboard; the brief's 10px stays on inputs. */
+  --radius-input: 10px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+
+  /* Depth. Soft and rare, per the brief. */
+  --shadow-soft: var(--shadow-soft);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-primary: var(--shadow-primary);
+  --shadow-accent: var(--shadow-accent);
+
+  /* Motion */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-brand-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-menu: 250ms;
+  --duration-reveal: 700ms;
+
+  /* Widths */
+  --container-wrap: 1280px;
+  --container-narrow: 760px;
+
+  /* Breakpoints match the design's own three, expressed mobile-first. */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 1100px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+}
+
+/* For the rare rule that must target dark directly rather than via a token. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}

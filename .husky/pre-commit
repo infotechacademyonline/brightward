@@ -1,0 +1,18 @@
+# Lint and format checks before a commit.
+#
+# These run over the whole project rather than the staged files, and without
+# lint-staged, on purpose. Two reasons:
+#
+#   1. eslint-config-next's type-aware rules rebuild the TypeScript program for
+#      every path handed to them, so a staged list of 78 files did not finish
+#      inside four minutes. With no file list, the same lint takes 8 seconds.
+#   2. lint-staged itself hung indefinitely on this setup, after reporting its
+#      task list and even after a task had passed.
+#
+# Whole-project eslint plus prettier --check is about 11 seconds, so there is
+# nothing to gain by narrowing it. Prettier only checks here: a hook that
+# rewrites files would be changing what you are about to commit.
+#
+# If the format check fails, run: pnpm format
+pnpm exec eslint --max-warnings=0
+pnpm exec prettier --check .

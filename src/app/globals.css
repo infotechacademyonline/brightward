@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/**
+ * Base element styles only. Anything component-shaped belongs in a component,
+ * per CLAUDE.md's layering rule. No hex codes here: tokens only.
+ *
+ * These MUST stay inside `@layer base`. Unlayered CSS outranks every layered
+ * rule, so an unlayered `a { color: … }` quietly beats `text-on-navy` on every
+ * link in the site. That is the bug this file shipped with first: links on
+ * navy, on gold and on blue buttons all rendered in link blue and failed
+ * contrast, with nothing in the markup to explain why.
+ */
+@layer base {
+  html {
+    background: var(--bg);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--stack-body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    /* The theme toggle crossfades rather than snapping. */
+    transition:
+      background-color 400ms var(--ease-brand),
+      color 400ms var(--ease-brand);
+  }
+
+  /* 16px floor: most learners arrive on a phone (brief section 4). */
+  @media (max-width: 859px) {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--stack-head);
+    color: inherit;
+  }
+
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--text);
+  }
+
+  ::selection {
+    background: var(--accent);
+    /* Fixed navy: the selection sits on gold in both themes. */
+    color: var(--on-accent);
+  }
+
+  /* Focus ring: 2px primary-strong on light, gold on navy (brief 7.2). */
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-ink :focus-visible {
+    outline-color: var(--accent);
+  }
+
+  /**
+   * Blanket reduced-motion rule, ported from the design.
+   *
+   * MotionProvider already handles everything animated by Motion. This covers
+   * the rest: CSS transitions on hover, the marquee, the scroll cue and the
+   * canvas hero's own easing. Belt and braces, deliberately.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ── Type scale ──────────────────────────────────────────────────────────── */
+/**
+ * The scale from the brief section 4, fluid between the mobile and desktop
+ * sizes it lists. Components use these instead of hand-written clamps, so the
+ * scale exists in exactly one place.
+ */
+@utility type-display {
+  font-family: var(--stack-head);
+  font-weight: 800;
+  font-size: clamp(40px, 6.6vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+@utility type-h1 {
+  font-family: var(--stack-head);
+  font-weight: 800;
+  font-size: clamp(36px, 5vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+@utility type-h2 {
+  font-family: var(--stack-head);
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+@utility type-h3 {
+  font-family: var(--stack-head);
+  font-weight: 700;
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+@utility type-h4 {
+  font-family: var(--stack-head);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+@utility type-lead {
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.6;
+}
+
+@utility type-small {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/** 60 to 75 characters. Paragraphs never run the full width. */
+@utility measure {
+  max-width: 62ch;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+
+/* Hero scroll cue: a gold tick that draws down and fades. */
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/**
+ * Hero entrance.
+ *
+ * Deliberately CSS rather than Motion. Anything above the fold that starts at
+ * opacity 0 is invisible until React hydrates, and Chrome will not count an
+ * invisible element for Largest Contentful Paint: wrapping the hero in Motion
+ * pushed LCP from about 1.0s to 3.9s on a throttled phone. These run off the
+ * first paint instead, with no JavaScript involved.
+ *
+ * The heading animates transform only and never drops below full opacity, so
+ * it is paintable, and therefore LCP-eligible, from the very first frame.
+ */
+@keyframes enter-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@utility enter-rise {
+  animation: enter-rise 700ms var(--ease-brand-out) both;
+}
+
+@utility enter-* {
+  animation: enter-fade-up 700ms var(--ease-brand-out) both;
+  animation-delay: calc(--value(integer) * 90ms);
+}
+
+@keyframes bw-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer components {
+  /**
+   * Marquee.
+   *
+   * A deliberate, documented exception to CLAUDE.md's "no looping animations"
+   * rule: the approved Home design uses two counter-running chip marquees. It
+   * is pure CSS, so MotionConfig cannot reach it; the reduced-motion stop
+   * below is what keeps it honest. Pauses on hover and on keyboard focus.
+   */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: bw-marquee 48s linear infinite;
+  }
+
+  .marquee-track[data-direction="reverse"] {
+    animation-direction: reverse;
+    animation-duration: 56s;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+      /* Let the chips wrap into a static row instead of scrolling. */
+      width: auto;
+      flex-wrap: wrap;
+    }
+
+    .marquee {
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+  }
+
+  /**
+   * Gold rule behind a word. Gold as a shape, never as text: it fails contrast
+   * at 1.7:1 on any light background.
+   */
+  .highlight {
+    position: relative;
+    white-space: nowrap;
+    isolation: isolate;
+  }
+
+  .highlight::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.06em;
+    height: 0.12em;
+    background: var(--accent);
+    border-radius: var(--radius-pill);
+    transform-origin: left;
+    transform: scaleX(var(--highlight-scale, 1));
+    z-index: -1;
+  }
+}

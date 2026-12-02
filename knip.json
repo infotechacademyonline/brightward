@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/app/**/{page,layout,template,not-found,error,route,sitemap,robots,manifest,opengraph-image}.{ts,tsx}",
+    "src/proxy.ts",
+    "tests/**/*.{ts,tsx}",
+    "scripts/*.mjs"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
+  "ignoreDependencies": [
+    "@tailwindcss/turbopack",
+    "prettier-plugin-tailwindcss",
+    "@commitlint/config-conventional",
+    "eslint-plugin-jsx-a11y",
+    "tailwindcss",
+    "@lhci/cli",
+    "@commitlint/cli"
+  ]
+}
