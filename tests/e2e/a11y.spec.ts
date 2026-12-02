@@ -63,6 +63,7 @@ const ROUTES = [
   "/programs",
   "/programs/certifications",
   "/programs/community-classes",
+  "/about",
 ];
 
 for (const route of ROUTES) {

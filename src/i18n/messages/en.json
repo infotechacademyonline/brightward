@@ -690,5 +690,93 @@
       ]
     },
     "formRegion": "Interest form"
+  },
+  "about": {
+    "meta": {
+      "title": "Who we are",
+      "description": "We're a nonprofit that opens tech careers to people facing financial and other barriers. Learn about our mission, values and team."
+    },
+    "hero": {
+      "label": "About",
+      "heading": "Who we are",
+      "text": "Brightward Digital Foundation is a nonprofit based in Texas. We help people get into technology careers when money, background or circumstance would otherwise stand in the way."
+    },
+    "mission": {
+      "label": "Our mission",
+      "text": "Brightward Digital Foundation expands access to technology education and career opportunities by providing skills support, workforce preparation, scholarships, career development, and pathways to employment for individuals seeking to build sustainable futures in the digital economy."
+    },
+    "vision": {
+      "label": "Our vision",
+      "text": "Brightward envisions communities where access to a successful technology career is determined by talent and opportunity, not financial circumstances or barriers to education."
+    },
+    "story": {
+      "heading": "Our story",
+      "placeholder": "[[ADD: 2 to 3 short paragraphs in the founder's own words. Who started the Foundation, what they saw that made them want to do it, and when. Real details beat polished words.]]"
+    },
+    "values": {
+      "label": "What we believe",
+      "heading": "Seven things we hold to",
+      "intro": "We connect education with economic opportunity by helping people obtain practical skills, recognized credentials, career exposure, work-based learning and the support needed to build a lasting career.",
+      "items": [
+        {
+          "icon": "Route",
+          "title": "Access",
+          "text": "Cost, background and circumstance shouldn't stop capable people from learning tech."
+        },
+        {
+          "icon": "TrendingUp",
+          "title": "Opportunity",
+          "text": "Training only matters if it leads somewhere. We build paths from learning to credentials to work."
+        },
+        {
+          "icon": "BadgeCheck",
+          "title": "Practical learning",
+          "text": "The training we support teaches skills people can use on the job, from day one."
+        },
+        {
+          "icon": "Lightbulb",
+          "title": "Innovation",
+          "text": "Tech keeps changing. So do our programs."
+        },
+        {
+          "icon": "Scale",
+          "title": "Equity",
+          "text": "We focus on people and communities that have been left out of tech for too long."
+        },
+        {
+          "icon": "Handshake",
+          "title": "Partnership",
+          "text": "We can't do this alone. We work with employers, schools, agencies and community groups."
+        },
+        {
+          "icon": "Target",
+          "title": "Impact",
+          "text": "We measure our results and share them, so you can see what's working."
+        }
+      ]
+    },
+    "where": {
+      "heading": "Where we work",
+      "text": "We're based in Texas and serve learners across the state. Through online programs and partners, we also reach people in other states, and we'll keep growing as funding allows."
+    },
+    "partners": {
+      "heading": "Our relationship with Infotech Academy Online",
+      "statement": "Brightward Digital Foundation collaborates with education providers, employers, workforce organizations and community partners to expand access to technology careers. Infotech Academy Online is one of the Foundation's education and workforce development partners.",
+      "separate": "We are a separate nonprofit, with our own board, budget and decisions. We don't exist to send people to any one school. We choose training partners based on what's best for the people we serve.",
+      "placeholder": "[[CONFIRM this wording]]"
+    },
+    "team": {
+      "heading": "The people behind Brightward",
+      "placeholder": "[[ADD: board members and staff. For each: real photo, name, role, one or two sentences. Do not use placeholder people on the live site.]]"
+    },
+    "transparency": {
+      "heading": "Open books",
+      "items": [
+        "[[ADD: IRS determination letter, once received]]",
+        "[[ADD: Form 990, once filed]]",
+        "[[ADD: Annual report, once published]]",
+        "[[ADD: Candid (GuideStar) profile link, once created]]"
+      ]
+    }
   }
 }

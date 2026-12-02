@@ -6,6 +6,7 @@ const ROUTES = [
   { path: "/programs", h1: /^our programs$/i },
   { path: "/programs/certifications", h1: /certification assistance/i },
   { path: "/programs/digital-access", h1: /digital access/i },
+  { path: "/about", h1: /^who we are$/i },
 ];
 
 test.describe("every built route", () => {
@@ -38,7 +39,12 @@ test.describe("every built route", () => {
  * underneath the header pill, which no screenshot made obvious.
  */
 test.describe("inner pages start below the floating header", () => {
-  for (const path of ["/get-help", "/programs", "/programs/certifications"]) {
+  for (const path of [
+    "/get-help",
+    "/programs",
+    "/programs/certifications",
+    "/about",
+  ]) {
     test(path, async ({ page }) => {
       await page.goto(path);
       const clearance = await page.evaluate(() => {
@@ -91,6 +97,43 @@ test.describe("programs", () => {
   }) => {
     const response = await page.goto("/programs/not-a-real-program");
     expect(response?.status()).toBe(404);
+  });
+});
+
+test.describe("about page holds the brand distinction", () => {
+  test("names Infotech Academy once, as a partner, and not in a heading", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+
+    // It belongs on the page, stated plainly.
+    await expect(
+      page.getByText(/one of the Foundation's education and workforce/i),
+    ).toBeVisible();
+
+    // But it is not the subject of the page: the h1 is about Brightward.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      /who we are/i,
+    );
+
+    // And the separation is stated, not merely implied.
+    await expect(page.getByText(/we are a separate nonprofit/i)).toBeVisible();
+  });
+
+  test("states the mission and vision without inventing a story", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    await expect(
+      page.getByText(/expands access to technology education/i),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/determined by talent and opportunity/i),
+    ).toBeVisible();
+    // The founder story does not exist yet and must say so.
+    await expect(
+      page.getByText(/\[\[ADD: 2 to 3 short paragraphs/i),
+    ).toBeVisible();
   });
 });
 
