@@ -7,7 +7,6 @@ import { FieldsMarquee } from "@/components/sections/fields-marquee";
 import { ProgramGrid } from "@/components/sections/program-grid";
 import { WhoWeServe } from "@/components/sections/who-we-serve";
 import { ImpactTeaser } from "@/components/sections/impact-teaser";
-import { StoriesTeaser } from "@/components/sections/stories-teaser";
 import { DonateBand, EmployersBand } from "@/components/sections/cta-bands";
 
 /**
@@ -32,7 +31,6 @@ export default async function HomePage({
       <ProgramGrid />
       <WhoWeServe />
       <ImpactTeaser />
-      <StoriesTeaser />
       <EmployersBand />
       <DonateBand />
     </>

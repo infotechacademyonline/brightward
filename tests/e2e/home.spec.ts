@@ -31,7 +31,6 @@ test.describe("home page", () => {
       /what we offer/i,
       /who we're here for/i,
       /we measure what matters/i,
-      /real people, real starts/i,
       /need entry-level tech talent/i,
       /help someone take the first step/i,
     ]) {
@@ -106,14 +105,30 @@ test.describe("home page", () => {
     await expect(html).toHaveAttribute("data-theme", after!);
   });
 
-  test("placeholders are shown rather than invented details", async ({
+  test("claims no contact details the Foundation does not have", async ({
     page,
   }) => {
     await page.goto("/");
-    // The footer must not claim a contact address the Foundation does not have.
-    await expect(page.getByText("[[ADD: hello@yourdomain.org]]")).toBeVisible();
+
+    // The sample address and number came off at the client's request. Neither
+    // the fake details nor a bracketed stand-in should be on a live page.
+    const body = await page.locator("body").innerText();
+    expect(body).not.toContain("hello@yourdomain.org");
+    expect(body).not.toContain("hello@brightwardfoundation.org");
+    expect(body).not.toMatch(/\(512\) 555-0142/);
+    expect(body).not.toMatch(/\[\[ADD:/);
+
+    // The nonprofit status line is accurate and stays.
     await expect(
       page.getByText(/applied for 501\(c\)\(3\) status/i),
     ).toBeVisible();
+  });
+
+  test("shows no photo placeholder or learner-story note", async ({ page }) => {
+    await page.goto("/");
+    const body = await page.locator("body").innerText();
+    expect(body).not.toMatch(/real people, real starts/i);
+    expect(body).not.toMatch(/Photo:/i);
+    expect(body).not.toMatch(/working through a lab/i);
   });
 });

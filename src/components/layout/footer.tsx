@@ -21,7 +21,7 @@ export async function Footer() {
     <footer className="on-ink relative overflow-hidden bg-navy text-on-navy">
       <Wrap className="relative flex flex-col gap-10 pt-18 pb-10 md:gap-16 md:pt-28">
         {/* Four columns. The brand column spans the full width on phones. */}
-        <div className="grid gap-8 min-[480px]:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-12 max-md:[&>*:first-child]:col-span-full">
+        <div className="grid gap-8 min-[480px]:grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr] md:gap-12 max-md:[&>*:first-child]:col-span-full">
           <div className="flex flex-col gap-4">
             <BrandMark
               label={tNav("homeLink")}
@@ -54,24 +54,6 @@ export async function Footer() {
               </Link>
             ))}
           </nav>
-
-          {/*
-            Contact details are all placeholders until the Foundation has its
-            own domain, number and address. They are deliberately rendered as
-            the content file's `[[ADD: …]]` strings rather than invented, and
-            copy-lint strict blocks a production launch while any remain.
-          */}
-          <div className="flex flex-col gap-3">
-            <h2 className={columnHeading}>{t("contact.heading")}</h2>
-            {(["email", "phone", "address", "social"] as const).map((key) => (
-              <div key={key} className="flex flex-col gap-0.5">
-                <span className="type-small text-on-navy-muted">
-                  {t(`contact.${key}Label`)}
-                </span>
-                <span className="text-base">{t(`contact.${key}`)}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Newsletter */}

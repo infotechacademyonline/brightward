@@ -64,6 +64,15 @@ const ROUTES = [
   "/programs/certifications",
   "/programs/community-classes",
   "/about",
+  "/employers",
+  "/partners",
+  "/donate",
+  "/get-involved",
+  "/impact",
+  "/stories",
+  "/faq",
+  "/contact",
+  "/privacy",
 ];
 
 for (const route of ROUTES) {
@@ -79,7 +88,7 @@ test("the interest form is accessible while showing errors", async ({
   page,
 }) => {
   await page.goto("/get-help");
-  await page.getByRole("button", { name: "Send my application" }).click();
+  await page.getByRole("button", { name: "Submit inquiry" }).click();
   await expect(page.getByText("Please fill this in.").first()).toBeVisible();
 
   expect(await blockingViolations(page)).toEqual([]);

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import {
@@ -15,7 +16,6 @@ import {
   Textarea,
 } from "@/components/ui/input";
 import { Icon } from "@/components/ui/icon";
-import { Placeholder } from "@/components/ui/placeholder";
 import { US_STATES } from "@/components/forms/us-states";
 import {
   EXPERIENCE_LEVELS,
@@ -66,11 +66,7 @@ export function InterestForm() {
           <span className="mt-0.5 flex-none text-success">
             <Icon name="CircleCheck" size={24} />
           </span>
-          <p className="text-lg">
-            {t("success", { firstName: submitted })}{" "}
-            <Placeholder>{t("successPlaceholder")}</Placeholder>{" "}
-            {t("successAfter")}
-          </p>
+          <p className="text-lg">{t("success", { firstName: submitted })}</p>
         </div>
         {/* Nobody should leave this page believing their details were sent. */}
         <p className="type-small font-semibold text-muted">{t("notWired")}</p>
@@ -241,12 +237,7 @@ export function InterestForm() {
 
         <div className="flex flex-col gap-2">
           <Consent
-            label={
-              <>
-                {t("fields.ageConfirm")}{" "}
-                <Placeholder>{t("fields.ageConfirmPlaceholder")}</Placeholder>
-              </>
-            }
+            label={t("fields.ageConfirm")}
             aria-invalid={!!errors.ageConfirm}
             {...register("ageConfirm")}
           />
@@ -372,7 +363,15 @@ export function InterestForm() {
 
         <div className="flex flex-col gap-2">
           <Consent
-            label={t("fields.consent")}
+            label={
+              <>
+                {t("fields.consent")}{" "}
+                <Link href="/privacy" className="underline">
+                  {t("consentLink")}
+                </Link>
+                .
+              </>
+            }
             aria-invalid={!!errors.consent}
             {...register("consent")}
           />

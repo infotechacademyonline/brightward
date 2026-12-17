@@ -7,6 +7,15 @@ const ROUTES = [
   { path: "/programs/certifications", h1: /certification assistance/i },
   { path: "/programs/digital-access", h1: /digital access/i },
   { path: "/about", h1: /^who we are$/i },
+  { path: "/employers", h1: /trained, certified and ready/i },
+  { path: "/partners", h1: /we get further together/i },
+  { path: "/donate", h1: /help someone start a tech career/i },
+  { path: "/get-involved", h1: /share what you know/i },
+  { path: "/impact", h1: /what we measure/i },
+  { path: "/stories", h1: /stories and news/i },
+  { path: "/faq", h1: /questions and answers/i },
+  { path: "/contact", h1: /get in touch/i },
+  { path: "/privacy", h1: /privacy policy/i },
 ];
 
 test.describe("every built route", () => {
