@@ -74,7 +74,7 @@
    * Blanket reduced-motion rule, ported from the design.
    *
    * MotionProvider already handles everything animated by Motion. This covers
-   * the rest: CSS transitions on hover, the marquee, the scroll cue and the
+   * the rest: CSS transitions on hover, the scroll cue and the
    * canvas hero's own easing. Belt and braces, deliberately.
    */
   @media (prefers-reduced-motion: reduce) {
@@ -209,51 +209,7 @@
   animation-delay: calc(--value(integer) * 90ms);
 }
 
-@keyframes bw-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @layer components {
-  /**
-   * Marquee.
-   *
-   * A deliberate, documented exception to CLAUDE.md's "no looping animations"
-   * rule: the approved Home design uses two counter-running chip marquees. It
-   * is pure CSS, so MotionConfig cannot reach it; the reduced-motion stop
-   * below is what keeps it honest. Pauses on hover and on keyboard focus.
-   */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: bw-marquee 48s linear infinite;
-  }
-
-  .marquee-track[data-direction="reverse"] {
-    animation-direction: reverse;
-    animation-duration: 56s;
-  }
-
-  .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      animation: none !important;
-      /* Let the chips wrap into a static row instead of scrolling. */
-      width: auto;
-      flex-wrap: wrap;
-    }
-
-    .marquee {
-      mask-image: none;
-      -webkit-mask-image: none;
-    }
-  }
-
   /**
    * Gold rule behind a word. Gold as a shape, never as text: it fails contrast
    * at 1.7:1 on any light background.

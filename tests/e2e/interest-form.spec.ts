@@ -29,9 +29,7 @@ test.describe("interest form", () => {
   test("refuses an empty submission and says what is wrong in words", async ({
     page,
   }) => {
-    await form(page)
-      .getByRole("button", { name: "Send my application" })
-      .click();
+    await form(page).getByRole("button", { name: "Submit inquiry" }).click();
 
     await expect(
       form(page).getByText("Please fill this in.").first(),
@@ -48,9 +46,7 @@ test.describe("interest form", () => {
       .getByLabel("Email address", { exact: true })
       .fill("not-an-email");
     await form(page).getByLabel("ZIP code", { exact: true }).fill("12");
-    await form(page)
-      .getByRole("button", { name: "Send my application" })
-      .click();
+    await form(page).getByRole("button", { name: "Submit inquiry" }).click();
 
     await expect(
       form(page).getByText(
@@ -63,9 +59,7 @@ test.describe("interest form", () => {
   });
 
   test("moves focus to the first field that needs fixing", async ({ page }) => {
-    await form(page)
-      .getByRole("button", { name: "Send my application" })
-      .click();
+    await form(page).getByRole("button", { name: "Submit inquiry" }).click();
     await expect(
       form(page).getByLabel("First name", { exact: true }),
     ).toBeFocused();
@@ -90,12 +84,36 @@ test.describe("interest form", () => {
     await f.getByRole("radio", { name: "None yet" }).check();
     await f.getByLabel(/Brightward can contact me/).check();
 
-    await f.getByRole("button", { name: "Send my application" }).click();
+    await f.getByRole("button", { name: "Submit inquiry" }).click();
 
     const status = f.getByRole("status");
     await expect(status).toContainText("Thanks, Sam.");
     // The honest part: this must not read as a delivered application.
     await expect(status).toContainText(/not connected yet/i);
+  });
+
+  test("the consent checkbox links to a privacy policy that exists", async ({
+    page,
+  }) => {
+    const link = form(page).getByRole("link", { name: "privacy policy" });
+    await expect(link).toHaveAttribute("href", "/privacy");
+
+    await link.click();
+    await expect(page).toHaveURL(/\/privacy$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      /privacy policy/i,
+    );
+  });
+
+  test("the submit button does not call this a final application", async ({
+    page,
+  }) => {
+    await expect(
+      form(page).getByRole("button", { name: "Submit inquiry" }),
+    ).toBeVisible();
+    await expect(
+      form(page).getByRole("button", { name: /send my application/i }),
+    ).toHaveCount(0);
   });
 
   test("the honeypot is off screen and out of the tab order", async ({

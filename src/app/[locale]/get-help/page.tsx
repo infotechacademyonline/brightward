@@ -6,13 +6,12 @@ import { ButtonLink, ButtonRow } from "@/components/ui/button";
 import { Card, IconTile, LinkArrow } from "@/components/ui/card";
 import { CheckItem, ChecksList } from "@/components/ui/checks-list";
 import { Icon, isIconName } from "@/components/ui/icon";
-import { Placeholder } from "@/components/ui/placeholder";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { InterestForm } from "@/components/forms/interest-form";
 import { Reveal } from "@/components/motion/reveal";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 
-type FitItem = { text: string; placeholder?: string };
+type FitItem = { text: string };
 type StepItem = {
   title: string;
   text: string;
@@ -20,7 +19,7 @@ type StepItem = {
   textAfter?: string;
 };
 type HelpItem = { icon: string; title: string; text: string };
-type FaqItem = { q: string; a: string; placeholder?: string };
+type FaqItem = { q: string; a: string };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("getHelp.meta");
@@ -68,15 +67,7 @@ export default async function GetStartedPage({
             </h2>
             <ChecksList className="type-lead">
               {fit.map((item) => (
-                <CheckItem key={item.text}>
-                  {item.text}
-                  {item.placeholder && (
-                    <>
-                      {" "}
-                      <Placeholder>{item.placeholder}</Placeholder>
-                    </>
-                  )}
-                </CheckItem>
+                <CheckItem key={item.text}>{item.text}</CheckItem>
               ))}
             </ChecksList>
           </Reveal>
@@ -112,16 +103,7 @@ export default async function GetStartedPage({
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="type-h4">{step.title}</h3>
-                  <p className="text-muted">
-                    {step.text}
-                    {step.placeholder && (
-                      <>
-                        {" "}
-                        <Placeholder>{step.placeholder}</Placeholder>{" "}
-                        {step.textAfter}
-                      </>
-                    )}
-                  </p>
+                  <p className="text-muted">{step.text}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -172,15 +154,7 @@ export default async function GetStartedPage({
           <Accordion>
             {faqs.map((item) => (
               <AccordionItem key={item.q} value={item.q} question={item.q}>
-                <p>
-                  {item.a}
-                  {item.placeholder && (
-                    <>
-                      {" "}
-                      <Placeholder>{item.placeholder}</Placeholder>
-                    </>
-                  )}
-                </p>
+                <p>{item.a}</p>
               </AccordionItem>
             ))}
           </Accordion>

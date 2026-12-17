@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
 import messages from "@/i18n/messages/en.json";
-import { aboutLinks, footerNav, mainNav, programs } from "@/config/nav";
+import {
+  aboutLinks,
+  areaSlugs,
+  footerNav,
+  mainNav,
+  serviceIcons,
+} from "@/config/nav";
 import { isIconName } from "@/components/ui/icon";
+
+type Area = {
+  slug: string;
+  title: string;
+  oneLine: string;
+  services: string[];
+};
 
 /**
  * `nav.ts` holds structure and `en.json` holds copy, which only works if the
@@ -9,30 +22,48 @@ import { isIconName } from "@/components/ui/icon";
  * the page, so it is cheaper to catch here.
  */
 describe("navigation and copy stay in step", () => {
-  it("every program has a title and a one-line summary", () => {
-    for (const program of programs) {
-      const entry = messages.programs[program.slug];
-      expect(entry, `missing copy for ${program.slug}`).toBeDefined();
+  const areas = messages.areas.items as Area[];
+
+  it("has copy for each of the three areas", () => {
+    expect(areas.map((area) => area.slug)).toEqual([...areaSlugs]);
+    for (const area of areas) {
+      expect(area.title.length).toBeGreaterThan(0);
+      expect(area.oneLine.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("covers every service exactly once across the areas", () => {
+    const listed = areas.flatMap((area) => area.services);
+    const known = Object.keys(serviceIcons).sort();
+
+    expect([...listed].sort()).toEqual(known);
+    expect(new Set(listed).size).toBe(listed.length);
+  });
+
+  it("has a title and a one-line summary for every service", () => {
+    for (const service of Object.keys(serviceIcons)) {
+      const entry =
+        messages.programs[service as keyof typeof messages.programs];
+      expect(entry, `missing copy for ${service}`).toBeDefined();
       expect(entry.title.length).toBeGreaterThan(0);
       expect(entry.oneLine.length).toBeGreaterThan(0);
     }
   });
 
-  it("every program icon is one the Icon registry knows", () => {
-    for (const program of programs) {
-      expect(isIconName(program.icon), `unknown icon ${program.icon}`).toBe(
-        true,
-      );
+  it("uses only icons the registry knows", () => {
+    for (const icon of Object.values(serviceIcons)) {
+      expect(isIconName(icon), `unknown icon ${icon}`).toBe(true);
+    }
+    for (const area of areas) {
+      const icon = (area as unknown as { icon: string }).icon;
+      expect(isIconName(icon), `unknown icon ${icon}`).toBe(true);
     }
   });
 
-  it("every main nav item has a label", () => {
+  it("has a label for every nav and footer link", () => {
     for (const item of mainNav) {
       expect(messages.nav[item.id as keyof typeof messages.nav]).toBeTruthy();
     }
-  });
-
-  it("every About and footer link has a label", () => {
     for (const link of aboutLinks) {
       expect(messages.nav.aboutLinks[link.id]).toBeTruthy();
     }
@@ -64,8 +95,7 @@ describe("copy rules", () => {
   })(messages, "");
 
   it("uses no em dashes", () => {
-    const offenders = flat.filter(([, text]) => text.includes("—"));
-    expect(offenders).toEqual([]);
+    expect(flat.filter(([, text]) => text.includes("—"))).toEqual([]);
   });
 
   it("uses none of the banned words", () => {
@@ -94,7 +124,8 @@ describe("copy rules", () => {
   });
 
   it("keeps placeholders visible so copy-lint strict can block a launch", () => {
-    const placeholders = flat.filter(([, text]) => /\[\[.+\]\]/.test(text));
-    expect(placeholders.length).toBeGreaterThan(0);
+    expect(
+      flat.filter(([, text]) => /\[\[.+\]\]/.test(text)).length,
+    ).toBeGreaterThan(0);
   });
 });

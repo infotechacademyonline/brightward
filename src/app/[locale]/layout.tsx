@@ -94,6 +94,7 @@ export default async function LocaleLayout({
     actions: messages.actions, // SiteHeader, StickyStory
     forms: messages.forms, // NewsletterForm, InterestForm
     interestForm: messages.interestForm, // InterestForm
+    enquiry: messages.enquiry, // EnquiryForm, on four pages
     placeholder: messages.placeholder, // Placeholder inside client forms
     home: { path: section("home", "path") }, // StickyStory
     footer: { newsletter: section("footer", "newsletter") }, // NewsletterForm

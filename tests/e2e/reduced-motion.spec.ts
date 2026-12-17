@@ -5,17 +5,6 @@ import { expect, test } from "@playwright/test";
  * (brief section 9). This project runs with `reducedMotion: "reduce"`.
  */
 test.describe("reduced motion", () => {
-  test("the fields marquee does not scroll", async ({ page }) => {
-    await page.goto("/");
-
-    const animation = await page
-      .locator(".marquee-track")
-      .first()
-      .evaluate((node) => getComputedStyle(node).animationName);
-
-    expect(animation).toBe("none");
-  });
-
   test("content is visible without having to wait for an animation", async ({
     page,
   }) => {

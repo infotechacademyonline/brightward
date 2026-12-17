@@ -1,15 +1,16 @@
 import { getTranslations } from "next-intl/server";
 import { Section, Wrap } from "@/components/ui/layout";
 import { SectionLabel } from "@/components/ui/section-intro";
-import { PhotoSlot } from "@/components/ui/photo-slot";
 import { Reveal } from "@/components/motion/reveal";
 
 /**
- * Who the programs are for. A photograph on one side, the list on the other.
+ * Who the programs are for.
  *
- * The photograph is a marked slot rather than an image: the brief rules out
- * stock and generated people until real, consented photographs exist, and the
- * slot carries the design's own alt text as the brief for the photographer.
+ * The design pairs this with a photograph. There is no consented photograph
+ * of a real learner yet, and the client asked for the visible placeholder to
+ * come off before launch, so the section runs full width instead of leaving
+ * an empty frame beside the list. A photo can take the left column back
+ * whenever one exists.
  */
 export async function WhoWeServe() {
   const t = await getTranslations("home.served");
@@ -17,20 +18,17 @@ export async function WhoWeServe() {
 
   return (
     <Section surface="alt" aria-labelledby="served-heading">
-      <Wrap className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-        <PhotoSlot
-          describe={t("photoSlot")}
-          className="min-h-[360px] rounded-[28px] lg:min-h-[600px]"
-        />
-
-        <Reveal className="flex flex-col gap-6">
+      <Wrap className="flex flex-col gap-8">
+        <Reveal className="flex max-w-narrow flex-col gap-4">
           <SectionLabel>{t("label")}</SectionLabel>
           <h2 id="served-heading" className="type-h2">
             {t("heading")}
           </h2>
           <p className="type-lead text-muted">{t("text")}</p>
+        </Reveal>
 
-          <ul className="grid list-none gap-x-8 gap-y-4.5 sm:grid-cols-2">
+        <Reveal>
+          <ul className="grid list-none gap-x-10 gap-y-4.5 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
               <li key={item} className="flex items-start gap-3.5">
                 <span
@@ -41,9 +39,9 @@ export async function WhoWeServe() {
               </li>
             ))}
           </ul>
-
-          <p className="type-small text-muted">{t("note")}</p>
         </Reveal>
+
+        <p className="type-small text-muted">{t("note")}</p>
       </Wrap>
     </Section>
   );

@@ -6,7 +6,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as Accordion from "@radix-ui/react-accordion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { aboutLinks, mainNav, programs } from "@/config/nav";
+import { aboutLinks, mainNav } from "@/config/nav";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
@@ -32,31 +32,9 @@ const dropdownLink = cn(
   "hover:bg-surface hover:text-ink",
 );
 
-/** The gold path, rising left to right. The site's one recurring motif. */
-function PathFlourish() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 160 64"
-      preserveAspectRatio="none"
-      className="h-16 w-full"
-    >
-      <path
-        d="M2 60 C 56 58, 84 32, 104 22 S 142 6, 158 4"
-        stroke="var(--accent)"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <circle cx="158" cy="4" r="4" fill="var(--accent)" />
-    </svg>
-  );
-}
-
 export function SiteHeader() {
   const t = useTranslations("nav");
   const tA11y = useTranslations("a11y");
-  const tPrograms = useTranslations("programs");
   const tActions = useTranslations("actions");
 
   const [scrolled, setScrolled] = useState(false);
@@ -116,89 +94,41 @@ export function SiteHeader() {
           delayDuration={100}
         >
           <NavigationMenu.List className="flex list-none items-center gap-0.5">
-            {mainNav.map((item) => {
-              if (!item.hasDropdown) {
-                return (
-                  <NavigationMenu.Item key={item.id}>
-                    <NavigationMenu.Link asChild>
-                      <Link href={item.href} className={navLink}>
-                        {t(item.id)}
-                      </Link>
-                    </NavigationMenu.Link>
-                  </NavigationMenu.Item>
-                );
-              }
-
-              const isPrograms = item.id === "programs";
-
-              return (
+            {mainNav.map((item) =>
+              item.hasDropdown ? (
                 <NavigationMenu.Item key={item.id} className="relative">
                   <NavigationMenu.Trigger className={navLink}>
                     {t(item.id)}
-                    <span className="duration-menu transition-transform ease-brand data-[state=open]:rotate-180 [[data-state=open]_&]:rotate-180">
+                    <span className="duration-menu transition-transform ease-brand [[data-state=open]_&]:rotate-180">
                       <Icon name="ChevronDown" size={14} />
                     </span>
                   </NavigationMenu.Trigger>
-
                   <NavigationMenu.Content
-                    className={cn(
-                      dropdownPanel,
-                      isPrograms
-                        ? "grid w-[740px] grid-cols-[210px_minmax(0,1fr)] gap-4 p-3.5"
-                        : "w-[230px]",
-                    )}
+                    className={cn(dropdownPanel, "w-[230px]")}
                   >
-                    {isPrograms ? (
-                      <>
-                        <div className="on-ink flex flex-col justify-between gap-4 rounded-[18px] bg-navy p-5.5 text-on-navy">
-                          <PathFlourish />
-                          <div className="flex flex-col gap-2">
-                            <span className="font-head text-lg leading-snug font-bold">
-                              {t("programsBlurb")}
-                            </span>
-                            <NavigationMenu.Link asChild>
-                              <Link
-                                href="/programs"
-                                className="inline-flex min-h-11 items-center gap-2 font-semibold text-accent no-underline"
-                              >
-                                {t("allPrograms")}
-                                <Icon name="ArrowRight" size={18} />
-                              </Link>
-                            </NavigationMenu.Link>
-                          </div>
-                        </div>
-                        <ul className="grid list-none grid-cols-2 gap-x-1.5 gap-y-0.5">
-                          {programs.map((program) => (
-                            <li key={program.slug}>
-                              <NavigationMenu.Link asChild>
-                                <Link
-                                  href={`/programs/${program.slug}`}
-                                  className={dropdownLink}
-                                >
-                                  {tPrograms(`${program.slug}.title`)}
-                                </Link>
-                              </NavigationMenu.Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : (
-                      <ul className="grid list-none gap-0.5">
-                        {aboutLinks.map((link) => (
-                          <li key={link.id}>
-                            <NavigationMenu.Link asChild>
-                              <Link href={link.href} className={dropdownLink}>
-                                {t(`aboutLinks.${link.id}`)}
-                              </Link>
-                            </NavigationMenu.Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <ul className="grid list-none gap-0.5">
+                      {aboutLinks.map((link) => (
+                        <li key={link.id}>
+                          <NavigationMenu.Link asChild>
+                            <Link href={link.href} className={dropdownLink}>
+                              {t(`aboutLinks.${link.id}`)}
+                            </Link>
+                          </NavigationMenu.Link>
+                        </li>
+                      ))}
+                    </ul>
                   </NavigationMenu.Content>
                 </NavigationMenu.Item>
-              );
-            })}
+              ) : (
+                <NavigationMenu.Item key={item.id}>
+                  <NavigationMenu.Link asChild>
+                    <Link href={item.href} className={navLink}>
+                      {t(item.id)}
+                    </Link>
+                  </NavigationMenu.Link>
+                </NavigationMenu.Item>
+              ),
+            )}
           </NavigationMenu.List>
         </NavigationMenu.Root>
 
@@ -244,46 +174,6 @@ export function SiteHeader() {
                   className="flex-1 overflow-y-auto px-4 pt-2 pb-6"
                 >
                   <Accordion.Root type="multiple">
-                    <Accordion.Item value="programs">
-                      <Accordion.Header>
-                        <Accordion.Trigger className="group flex min-h-[62px] w-full cursor-pointer items-center justify-between border-0 border-b border-border bg-transparent p-0 text-left font-head text-2xl font-bold tracking-[-0.02em] text-ink hover:text-primary-strong">
-                          {t("programs")}
-                          <span className="duration-menu transition-transform group-data-[state=open]:rotate-180">
-                            <Icon name="ChevronDown" size={18} />
-                          </span>
-                        </Accordion.Trigger>
-                      </Accordion.Header>
-                      <Accordion.Content className="overflow-hidden">
-                        <Link
-                          href="/programs"
-                          className="flex min-h-11 items-center pl-3 font-semibold text-primary-strong no-underline"
-                        >
-                          {t("allPrograms")}
-                        </Link>
-                        {programs.map((program) => (
-                          <Link
-                            key={program.slug}
-                            href={`/programs/${program.slug}`}
-                            className="flex min-h-11 items-center pl-3 text-base text-ink no-underline"
-                          >
-                            {tPrograms(`${program.slug}.title`)}
-                          </Link>
-                        ))}
-                      </Accordion.Content>
-                    </Accordion.Item>
-
-                    {mainNav
-                      .filter((item) => !item.hasDropdown)
-                      .map((item) => (
-                        <Link
-                          key={item.id}
-                          href={item.href}
-                          className="flex min-h-[62px] items-center border-b border-border font-head text-2xl font-bold tracking-[-0.02em] text-ink no-underline hover:text-primary-strong"
-                        >
-                          {t(item.id)}
-                        </Link>
-                      ))}
-
                     <Accordion.Item value="about">
                       <Accordion.Header>
                         <Accordion.Trigger className="group flex min-h-[62px] w-full cursor-pointer items-center justify-between border-0 border-b border-border bg-transparent p-0 text-left font-head text-2xl font-bold tracking-[-0.02em] text-ink hover:text-primary-strong">
