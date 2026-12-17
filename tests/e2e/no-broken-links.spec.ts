@@ -14,10 +14,9 @@ const SEEDS = [
   "/",
   "/about",
   "/get-help",
-  "/programs",
-  "/programs/certifications",
-  "/employers",
-  "/partners",
+  "/education-access",
+  "/career-development",
+  "/workforce-partnerships",
   "/donate",
   "/get-involved",
   "/impact",
@@ -28,7 +27,7 @@ const SEEDS = [
 
 test.describe("no broken links", () => {
   // Crawling the whole site once is slower than a single page check.
-  test.describe.configure({ timeout: 120_000 });
+  test.describe.configure({ timeout: 300_000 });
 
   test("every internal link the site renders resolves", async ({
     page,

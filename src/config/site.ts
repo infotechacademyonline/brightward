@@ -17,9 +17,9 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? fallback).replace(
 export const routes = [
   "/",
   "/get-help",
-  "/programs",
-  "/employers",
-  "/partners",
+  "/education-access",
+  "/career-development",
+  "/workforce-partnerships",
   "/donate",
   "/get-involved",
   "/about",

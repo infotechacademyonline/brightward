@@ -26,16 +26,14 @@
     "supportOurWork": "Support our work",
     "otherWaysToHelp": "Other ways to help",
     "getHelp": "Get help",
-    "supportMission": "Support the mission"
+    "supportMission": "Support the mission",
+    "learnMore": "Learn more"
   },
   "nav": {
-    "programs": "Programs",
     "employers": "Employers",
     "partners": "Partners",
     "about": "About",
     "donate": "Donate",
-    "allPrograms": "All programs",
-    "programsBlurb": "Nine ways we help you get there.",
     "aboutLinks": {
       "about": "Who we are",
       "impact": "Our impact",
@@ -43,7 +41,10 @@
       "faq": "FAQ",
       "contact": "Contact"
     },
-    "getHelp": "Get help"
+    "getHelp": "Get help",
+    "educationAccess": "Education Access",
+    "careerDevelopment": "Career Development",
+    "workforcePartnerships": "Workforce Partnerships"
   },
   "programs": {
     "skills-training": {
@@ -346,9 +347,9 @@
       ]
     },
     "offer": {
-      "heading": "What we offer",
-      "text": "Some people need one thing, like help paying for an exam. Others need the full path. Here is everything we do.",
-      "label": "Programs"
+      "label": "What we do",
+      "heading": "Three ways we help",
+      "text": "Everything we do falls into one of three areas."
     },
     "served": {
       "heading": "Who we're here for",
@@ -396,18 +397,17 @@
     "forYou": {
       "heading": "For you",
       "startCareer": "Get help with a tech career",
-      "hire": "Hire our learners",
-      "partner": "Partner with us",
+      "workWithUs": "Work with us",
       "mentor": "Volunteer as a mentor",
       "donate": "Donate"
     },
     "learnMore": {
       "heading": "Learn more",
-      "programs": "Programs",
       "about": "Who we are",
       "impact": "Our impact",
       "stories": "Stories and news",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "contact": "Contact"
     },
     "contact": {
       "heading": "Get in touch",
@@ -1237,5 +1237,55 @@
     },
     "pickOne": "Choose at least one.",
     "notWired": "This form is not connected yet. Nothing has been sent or stored."
+  },
+  "areas": {
+    "label": "What we do",
+    "heading": "Three ways we help",
+    "intro": "Everything Brightward does falls into one of three areas. Start wherever your need is.",
+    "statusHeading": "What we're building",
+    "notYet": "These are the services we're building in this area. We'll update this page as each one opens.",
+    "items": [
+      {
+        "slug": "education-access",
+        "icon": "GraduationCap",
+        "title": "Education Access",
+        "oneLine": "Getting people to the training, and past what stops them starting.",
+        "meta": "Help with the cost of training, certification exams, equipment and the practical barriers that keep people out of technology education.",
+        "what": "Training is delivered by qualified education and training providers. Our part is helping someone choose the right one and clearing what stands between them and the first day: the fee, the exam cost, the laptop, the connection.",
+        "who": "People who want to learn technology skills and face a financial, practical or informational barrier to starting.",
+        "services": [
+          "skills-training",
+          "scholarships",
+          "certifications",
+          "digital-access",
+          "community-classes"
+        ]
+      },
+      {
+        "slug": "career-development",
+        "icon": "TrendingUp",
+        "title": "Career Development",
+        "oneLine": "Turning training into a job, and a job into a career.",
+        "meta": "Career coaching, work-based learning, apprenticeship pathways and introductions to employers, for people moving into technology work.",
+        "what": "Finishing a course is not the same as getting hired. This is the support that closes that gap: how to present your skills, how to get real experience on your record, and how to meet the people who hire.",
+        "who": "People who have the skills, or nearly have them, and need experience, confidence or an introduction.",
+        "services": [
+          "career-readiness",
+          "work-based-learning",
+          "apprenticeships",
+          "job-connections"
+        ]
+      },
+      {
+        "slug": "workforce-partnerships",
+        "icon": "Handshake",
+        "title": "Workforce Partnerships",
+        "oneLine": "Working with the employers, providers and agencies who make the rest possible.",
+        "meta": "Opportunities for employers, education providers, workforce boards, government agencies and community organizations to work with Brightward.",
+        "what": "Brightward does not do any of this alone. Employers offer roles, apprenticeships and mentors. Education providers deliver the training. Workforce boards and community organizations reach the people who need to hear about it.",
+        "who": "Employers, education and training providers, workforce boards, government agencies, community organizations and funders.",
+        "services": []
+      }
+    ]
   }
 }

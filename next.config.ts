@@ -13,6 +13,54 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   // Requires cacheComponents, which is off above.
   partialPrefetching: false,
+  /**
+   * The site used to have a page per program plus separate employers and
+   * partners pages. Those are consolidated into three areas. The preview has
+   * been shared, so the old addresses redirect rather than 404.
+   */
+  async redirects() {
+    const toEducation = [
+      "skills-training",
+      "scholarships",
+      "certifications",
+      "digital-access",
+      "community-classes",
+    ];
+    const toCareer = [
+      "career-readiness",
+      "work-based-learning",
+      "apprenticeships",
+      "job-connections",
+    ];
+
+    return [
+      {
+        source: "/programs",
+        destination: "/education-access",
+        permanent: true,
+      },
+      {
+        source: "/employers",
+        destination: "/workforce-partnerships",
+        permanent: true,
+      },
+      {
+        source: "/partners",
+        destination: "/workforce-partnerships",
+        permanent: true,
+      },
+      ...toEducation.map((slug) => ({
+        source: `/programs/${slug}`,
+        destination: "/education-access",
+        permanent: true,
+      })),
+      ...toCareer.map((slug) => ({
+        source: `/programs/${slug}`,
+        destination: "/career-development",
+        permanent: true,
+      })),
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

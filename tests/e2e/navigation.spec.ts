@@ -8,30 +8,16 @@ test.describe("header navigation", () => {
 
   // Several of these link names also appear in the footer, so every lookup is
   // scoped to the header's own navigation landmark.
-  test("the Programs dropdown opens from the keyboard and lists all nine", async ({
-    page,
-  }) => {
+  test("lists the three areas", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
-
-    const trigger = nav.getByRole("button", { name: "Programs" });
-    await trigger.focus();
-    await page.keyboard.press("Enter");
-
-    await expect(trigger).toHaveAttribute("data-state", "open");
-    await expect(nav.getByRole("link", { name: "All programs" })).toBeVisible();
-    await expect(
-      nav.getByRole("link", { name: "Training assistance" }),
-    ).toBeVisible();
-    await expect(
-      nav.getByRole("link", { name: "Certification assistance" }),
-    ).toBeVisible();
-    await expect(
-      nav.getByRole("link", { name: "Community technology education" }),
-    ).toBeVisible();
-
-    await page.keyboard.press("Escape");
-    await expect(trigger).toHaveAttribute("data-state", "closed");
+    for (const name of [
+      "Education Access",
+      "Career Development",
+      "Workforce Partnerships",
+    ]) {
+      await expect(nav.getByRole("link", { name })).toBeVisible();
+    }
   });
 
   test("the About dropdown opens and closes", async ({ page }) => {
@@ -76,14 +62,16 @@ test.describe("mobile menu", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("the Programs accordion expands", async ({ page }) => {
+  test("reaches the three areas", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: /open menu/i }).click();
 
     const dialog = page.getByRole("dialog");
-    await dialog.getByRole("button", { name: "Programs" }).click();
     await expect(
-      dialog.getByRole("link", { name: "Digital access" }),
+      dialog.getByRole("link", { name: "Education Access" }),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("link", { name: "Workforce Partnerships" }),
     ).toBeVisible();
   });
 });

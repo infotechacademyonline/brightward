@@ -59,13 +59,11 @@ async function blockingViolations(page: Page) {
 
 const ROUTES = [
   "/",
-  "/get-help",
-  "/programs",
-  "/programs/certifications",
-  "/programs/community-classes",
   "/about",
-  "/employers",
-  "/partners",
+  "/get-help",
+  "/education-access",
+  "/career-development",
+  "/workforce-partnerships",
   "/donate",
   "/get-involved",
   "/impact",
